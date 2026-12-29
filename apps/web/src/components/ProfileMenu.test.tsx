@@ -45,12 +45,23 @@ describe('ProfileMenu', () => {
     expect(html).not.toContain('>TU<');
   });
 
-  it('exposes the greeting via aria-label so screen readers still announce it', () => {
+  it('exposes the greeting and visible initials via aria-label for assistive tech', () => {
     const html = renderToString(
       <ProfileMenu user={makeUser()} signingOut={false} onSignOut={() => {}} />,
     );
     // Local time changes the greeting, so assert its stable account-label shape.
     expect(html).toMatch(
+      /aria-label="Account menu — (Up late|Good (morning|afternoon|evening)), Test, TU"/,
+    );
+
+    const avatarHtml = renderToString(
+      <ProfileMenu
+        user={makeUser({ image_url: 'https://lh3.googleusercontent.com/a/test-avatar' })}
+        signingOut={false}
+        onSignOut={() => {}}
+      />,
+    );
+    expect(avatarHtml).toMatch(
       /aria-label="Account menu — (Up late|Good (morning|afternoon|evening)), Test"/,
     );
   });

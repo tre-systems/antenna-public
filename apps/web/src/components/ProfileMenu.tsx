@@ -25,6 +25,11 @@ export function ProfileMenu({ user, signingOut, onSignOut }: Props) {
   const initials = getInitials(user);
   const greeting = `${greetingFor()}, ${firstName(user)}`;
   const showAvatar = user.image_url !== null && !avatarFailed;
+  // Include visible initials in the accessible name to satisfy WCAG 2.5.3 Label in Name.
+  const ariaLabel =
+    showAvatar || initials === '·'
+      ? `Account menu — ${greeting}`
+      : `Account menu — ${greeting}, ${initials}`;
 
   useEffect(() => {
     setAvatarFailed(false);
@@ -51,7 +56,7 @@ export function ProfileMenu({ user, signingOut, onSignOut }: Props) {
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`Account menu — ${greeting}`}
+        aria-label={ariaLabel}
         title={greeting}
         onClick={() => {
           setOpen((prev) => !prev);
