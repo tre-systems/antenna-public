@@ -17,9 +17,9 @@ export const toCollectionRecord = (
 ): CollectionRecord => ({
   id: row.id,
   title: row.title,
-  description: row.description ?? null,
+  description: row.description,
   visibility: row.visibility,
-  slug: row.slug ?? null,
+  slug: row.slug,
   layout: parseLayout(row.layout),
   updated_at: toTimestampMs(row.updatedAt) ?? 0,
   ...(options.lastSeenAt !== undefined ? { last_seen_at: toTimestampMs(options.lastSeenAt) } : {}),

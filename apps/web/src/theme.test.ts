@@ -21,8 +21,7 @@ const stubMatchMedia = (prefersDark: boolean): MediaQueryListLike => {
   };
   const matchMediaFn = vi.fn(() => mql) as unknown as typeof window.matchMedia;
   globalThis.matchMedia = matchMediaFn;
-  // @ts-expect-error overriding for the test environment
-  globalThis.window = { matchMedia: matchMediaFn };
+  (globalThis as unknown as { window?: unknown }).window = { matchMedia: matchMediaFn };
   return mql;
 };
 
@@ -46,8 +45,7 @@ const stubLocalStorage = (initial: Record<string, string> = {}) => {
   };
   globalThis.localStorage = storage;
   const existingWindow = (globalThis as unknown as { window?: { localStorage?: Storage } }).window;
-  // @ts-expect-error overriding for the test environment
-  globalThis.window = existingWindow
+  (globalThis as unknown as { window?: unknown }).window = existingWindow
     ? Object.assign(existingWindow, { localStorage: storage })
     : { localStorage: storage };
   return store;

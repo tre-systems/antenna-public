@@ -65,6 +65,6 @@ const toAlertRecord = (
   triggered_at: toTimestampMs(alert.triggeredAt) ?? 0,
   value: alert.value,
   previous_value: alert.previousValue,
-  unit: alert.unit ?? null,
+  unit: alert.unit,
   source_url: safeExternalUrl(alert.sourceUrl),
 });

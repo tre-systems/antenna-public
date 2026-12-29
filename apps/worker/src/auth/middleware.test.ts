@@ -27,7 +27,7 @@ const { requireUser } = await import('./middleware');
 type TestEnv = MiddlewareEnv;
 
 const baseEnv: TestEnv = {
-  DB: {} as D1Database,
+  DB: {} as unknown as D1Database,
   GOOGLE_CLIENT_ID: 'x',
   GOOGLE_CLIENT_SECRET: 'x',
   BETTER_AUTH_SECRET: 'x',

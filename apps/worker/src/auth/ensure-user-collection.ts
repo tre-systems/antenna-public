@@ -85,6 +85,12 @@ const insertSignalRows = async (
   }
 };
 
+const serializeConfig = (config: unknown): string =>
+  typeof config === 'string' ? config : JSON.stringify(config);
+
+const toEpochMs = (value: Date | number): number =>
+  value instanceof Date ? value.getTime() : value;
+
 const signalInsertStatement = (row: typeof signals.$inferInsert): BatchStatement => ({
   sql: [
     'INSERT INTO signals',
@@ -96,12 +102,12 @@ const signalInsertStatement = (row: typeof signals.$inferInsert): BatchStatement
     row.collectionId,
     row.templateId,
     row.title,
-    typeof row.config === 'string' ? row.config : JSON.stringify(row.config),
+    serializeConfig(row.config),
     row.refreshSeconds,
     row.position,
     row.visibility ?? 'private',
-    row.createdAt instanceof Date ? row.createdAt.getTime() : row.createdAt,
-    row.updatedAt instanceof Date ? row.updatedAt.getTime() : row.updatedAt,
+    toEpochMs(row.createdAt),
+    toEpochMs(row.updatedAt),
   ],
 });
 

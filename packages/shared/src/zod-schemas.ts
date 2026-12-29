@@ -73,7 +73,7 @@ export const planRequestSchema = z
   })
   .strict()
   .refine((value) => (value.prompt === undefined) !== (value.template_id === undefined), {
-    message: 'Provide either prompt or template_id.',
+    error: 'Provide either prompt or template_id.',
   });
 
 export const planConfirmSignalPatchSchema = z
@@ -178,5 +178,5 @@ export const collectionSignalOrderUpdateSchema = z
   })
   .strict()
   .refine((body) => new Set(body.ordered_signal_ids).size === body.ordered_signal_ids.length, {
-    message: 'duplicate_signal_ids',
+    error: 'duplicate_signal_ids',
   });

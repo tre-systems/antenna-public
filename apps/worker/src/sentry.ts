@@ -153,9 +153,17 @@ export function sentryOptions(env: WorkerEnv): RuntimeCloudflareOptions | undefi
     dsn: env.SENTRY_DSN,
     environment: env.SENTRY_ENVIRONMENT ?? 'production',
     release: env.SENTRY_RELEASE,
-    sendDefaultPii: false,
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: false,
+      httpBodies: [],
+      urlQueryParams: false,
+      graphQL: { document: false, variables: false },
+      genAI: { inputs: false, outputs: false },
+      databaseQueryData: false,
+    },
     tracesSampleRate: traceSampleRate(env),
-    enableRpcTracePropagation: true,
     ignoreSpans: [
       {
         op: 'db.query',

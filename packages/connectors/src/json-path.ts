@@ -2,7 +2,7 @@
 export const resolveJsonPath = (root: unknown, path: string): unknown => {
   const segments = tokenize(path);
   if (segments.length === 0) return undefined;
-  let current: unknown = root;
+  let current = root;
   for (const seg of segments) {
     if (current === null || current === undefined) return undefined;
     if (typeof seg === 'number') {

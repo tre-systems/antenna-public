@@ -117,7 +117,7 @@ app.route('/api/me', meRoute);
 // Dispatch MCP self-proxy calls in-process to avoid Cloudflare hostname loops.
 app.route(
   '/api/mcp',
-  createMcpRoute({ dispatch: async (req, env, ctx) => app.fetch(req, env as WorkerEnv, ctx) }),
+  createMcpRoute({ dispatch: async (req, env, ctx) => app.fetch(req, env, ctx) }),
 );
 app.route('/api/mcp-tokens', mcpTokensRoute);
 app.route('/api/mcp-connections', mcpConnectionsRoute);

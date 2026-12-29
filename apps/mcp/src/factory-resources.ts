@@ -43,11 +43,7 @@ export function registerResources(server: McpServer, client: AntennaClient): voi
           {
             uri: uri.toString(),
             mimeType: 'application/json',
-            text: JSON.stringify(
-              signal ?? { error: 'not_found', signal_id: signalId ?? null },
-              null,
-              2,
-            ),
+            text: JSON.stringify(signal ?? { error: 'not_found', signal_id: signalId }, null, 2),
           },
         ],
       };
